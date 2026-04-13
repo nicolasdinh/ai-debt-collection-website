@@ -404,19 +404,22 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   align-items: center;
   padding: 0 3.5rem;
 }
+.stat-num-row {
+  display: flex;
+  align-items: baseline;
+  gap: .1rem;
+}
 .stat-number {
   font-size: 3rem;
   font-weight: 600;
   color: var(--text);
   line-height: 1;
   letter-spacing: -.04em;
-  display: inline;
 }
 .stat-suffix {
   font-size: 1.75rem;
   font-weight: 600;
   color: var(--accent);
-  display: inline;
   line-height: 1;
 }
 .stat-label {
