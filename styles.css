@@ -1,34 +1,35 @@
 /* ============================================
    REVISIT AI — STYLES
-   Design: Clean light enterprise theme
+   Design: Dark enterprise theme, indigo accent
    ============================================ */
 
 /* ---- RESET & BASE ---- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:          #ffffff;
-  --bg-2:        #f7f8fa;
-  --bg-3:        #f2f4f7;
-  --surface:     #ffffff;
-  --surface-2:   #f7f8fa;
-  --border:      #e8eaed;
-  --border-2:    #d4d8de;
-  --text:        #0f1520;
-  --text-2:      #5a6474;
-  --text-3:      #9aa3b0;
-  --accent:      #00a88c;
-  --accent-lt:   #00c9a7;
-  --accent-dim:  rgba(0,168,140,0.08);
-  --accent-glow: rgba(0,168,140,0.2);
-  --blue:        #2563eb;
-  --blue-dim:    rgba(37,99,235,0.08);
+  --bg:          #080b0f;
+  --bg-2:        #0d1117;
+  --bg-3:        #111820;
+  --surface:     #141c26;
+  --surface-2:   #1a2535;
+  --border:      #1e2d40;
+  --border-2:    #263347;
+  --text:        #e8edf3;
+  --text-2:      #8fa3b8;
+  --text-3:      #5a7088;
+  --accent:      #6366f1;
+  --accent-lt:   #818cf8;
+  --accent-dim:  rgba(99,102,241,0.12);
+  --accent-glow: rgba(99,102,241,0.28);
+  --blue:        #3b7de9;
+  --blue-dim:    rgba(59,125,233,0.15);
+  --white:       #ffffff;
   --nav-h:       68px;
   --radius:      10px;
   --radius-lg:   14px;
-  --shadow-sm:   0 1px 4px rgba(0,0,0,0.07);
-  --shadow:      0 4px 20px rgba(0,0,0,0.08);
-  --shadow-lg:   0 12px 40px rgba(0,0,0,0.1);
+  --shadow-sm:   0 1px 4px rgba(0,0,0,0.3);
+  --shadow:      0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg:   0 12px 48px rgba(0,0,0,0.6);
 }
 
 html { scroll-behavior: smooth; font-size: 16px; }
@@ -73,7 +74,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   background: var(--accent);
   color: #fff;
 }
-.btn-primary:hover { background: #009478; transform: translateY(-1px); box-shadow: 0 4px 16px var(--accent-glow); }
+.btn-primary:hover { background: #4f52d8; transform: translateY(-1px); box-shadow: 0 4px 16px var(--accent-glow); }
 .btn-outline {
   background: transparent;
   color: var(--text);
@@ -151,7 +152,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   top: 0; left: 0; right: 0;
   z-index: 1000;
   height: var(--nav-h);
-  background: rgba(255,255,255,0.92);
+  background: rgba(8,11,15,0.88);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   transition: box-shadow .25s;
@@ -186,6 +187,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   font-size: 1rem;
   border-radius: 8px;
 }
+.nav-logo { color: var(--text); }
 .logo-ai { color: var(--accent); }
 .nav-links {
   display: flex;
@@ -219,7 +221,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 }
 .nav-mobile {
   display: none;
-  background: var(--bg);
+  background: var(--bg-2);
   border-top: 1px solid var(--border);
   padding: 1.5rem 2rem;
 }
@@ -242,10 +244,12 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(ellipse at 65% 50%, rgba(0,168,140,.05) 0%, transparent 55%),
+    linear-gradient(to bottom, transparent 60%, var(--bg) 100%),
+    radial-gradient(ellipse at 65% 40%, rgba(99,102,241,.07) 0%, transparent 55%),
     linear-gradient(var(--border) 1px, transparent 1px),
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: auto, 56px 56px, 56px 56px;
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  opacity: .55;
   pointer-events: none;
 }
 .hero .container {
@@ -355,7 +359,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 }
 .chart-bar {
   flex: 1;
-  background: var(--border);
+  background: var(--surface-2);
   border-radius: 3px 3px 0 0;
   display: flex;
   align-items: flex-end;
@@ -454,7 +458,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   grid-template-columns: 2.25rem 1fr;
   gap: 1rem;
   padding: 1.25rem 1.5rem;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition: border-color .2s, box-shadow .2s;
@@ -485,7 +489,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   margin-top: 3rem;
 }
 .solution-card {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
@@ -575,7 +579,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   margin-top: 3rem;
 }
 .vertical-card {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
@@ -651,7 +655,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .ring {
   position: absolute;
   border-radius: 50%;
-  border: 1px solid rgba(0,168,140,.12);
+  border: 1px solid rgba(99,102,241,.15);
   animation: pulse 3s ease-out infinite;
 }
 .ring-1 { width: 155px; height: 155px; animation-delay: 0s; }
@@ -664,7 +668,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .cert-chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
 .cert-chip {
   padding: .3rem .8rem;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border-2);
   border-radius: 100px;
   font-size: .72rem;
@@ -682,7 +686,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   margin-top: 3rem;
 }
 .testimonial-card {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
@@ -743,7 +747,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 }
 .integration-logo {
   padding: .625rem 1.25rem;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: .825rem;
@@ -769,7 +773,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 /* FORM */
 .cta-form {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.875rem;
@@ -781,7 +785,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .form-group label { font-size: .75rem; font-weight: 500; color: var(--text-2); }
 .form-group input,
 .form-group select {
-  background: var(--bg-2);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: .7rem .9rem;
